@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaStep | Shoes Store</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="navbar">
+  <div class="logo">Nova<span>Step</span></div>
+
+  <nav id="navLinks">
+    <a href="#home">Home</a>
+    <a href="#product">Product</a>
+    <a href="#men">Men</a>
+    <a href="#women">Women</a>
+    <a href="#heels">Heels</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <div class="nav-actions">
+    <input type="text" id="searchInput" onkeyup="searchProducts()" placeholder="Search shoes..." />
+    <button onclick="toggleCart()" class="cart-btn">🛒 <span id="cartCount">0</span></button>
+    <button onclick="toggleMenu()" class="menu-btn">☰</button>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-text">
+    <p class="tag">New Collection 2026</p>
+    <h1>NovaStep Shoes Store</h1>
+    <p>Modern online shoes store with men shoes, women shoes, heels, cart and secure checkout.</p>
+    <a href="#men" class="hero-btn">Shop Now</a>
+  </div>
+
+  <div class="hero-card">
+    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80" alt="Shoes">
+  </div>
+</section>
+
+<section class="product-section" id="product">
+  <div class="product-gallery">
+    <div class="main-image">
+      <span class="discount">New</span>
+      <img id="mainProductImage" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80" alt="Product">
+    </div>
+  </div>
+
+  <div class="product-info">
+    <p class="category">Shoes / Fashion / Store</p>
+    <h2 id="productTitle">NovaStep AirFlex Sneakers</h2>
+
+    <div class="rating">⭐⭐⭐⭐⭐ <span>4.8 | 256 Reviews</span></div>
+
+    <div class="price">
+      <h3 id="productPrice">$89.99</h3>
+      <span id="productType">Men Shoes</span>
+    </div>
+
+    <p class="description">
+      Stylish and comfortable shoes designed for daily wear, walking, fashion and casual outfits.
+    </p>
+
+    <div class="options-box">
+      <div class="option-group">
+        <h3>Select Size</h3>
+        <button class="size-btn" onclick="selectSize(this, '36')">36</button>
+        <button class="size-btn" onclick="selectSize(this, '37')">37</button>
+        <button class="size-btn" onclick="selectSize(this, '38')">38</button>
+        <button class="size-btn" onclick="selectSize(this, '39')">39</button>
+        <button class="size-btn" onclick="selectSize(this, '40')">40</button>
+        <button class="size-btn" onclick="selectSize(this, '41')">41</button>
+      </div>
+
+      <div class="option-group">
+        <h3>Select Color</h3>
+        <button class="color-btn" onclick="selectColor(this, 'Black')">Black</button>
+        <button class="color-btn" onclick="selectColor(this, 'White')">White</button>
+        <button class="color-btn" onclick="selectColor(this, 'Red')">Red</button>
+        <button class="color-btn" onclick="selectColor(this, 'Pink')">Pink</button>
+      </div>
+
+      <div class="option-group">
+        <h3>Quantity</h3>
+        <input type="number" id="productQty" min="1" value="1">
+      </div>
+    </div>
+
+    <div class="product-buttons">
+      <button onclick="addToCart()" class="add-cart">Add to Cart</button>
+      <button onclick="openCheckout()" class="buy-now">Buy Now</button>
+    </div>
+
+    <div class="delivery">
+      <p>🚚 Free delivery available</p>
+      <p>🔄 7 days return policy</p>
+      <p>🔒 Secure payment</p>
+    </div>
+  </div>
+</section>
+
+<section class="related" id="men">
+  <h2>Men Shoes</h2>
+  <div class="related-grid">
+
+    <div class="related-card" onclick="viewProduct('Power Training Shoes', 109.99, 'Men Shoes', 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80')">
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80">
+      <h3>Power Training Shoes</h3>
+      <p>$109.99</p>
+      <div class="rating-small">⭐⭐⭐⭐⭐ <span>(120 Reviews)</span></div>
+      <button onclick="event.stopPropagation(); buyProductNow('Power Training Shoes',109.99,'Men Shoes')">Add to Cart</button>
+    </div>
+
+    <div class="related-card" onclick="viewProduct('Comfort Walking Shoes', 64.99, 'Men Shoes', 'https://tse3.mm.bing.net/th/id/OIP.Vu_gk_Sv0W3j4_460AvhfQHaE-?r=0&cb=thfc1falcon2&rs=1&pid=ImgDetMain&o=7&rm=3')">
+      <img src="https://tse3.mm.bing.net/th/id/OIP.Vu_gk_Sv0W3j4_460AvhfQHaE-?r=0&cb=thfc1falcon2&rs=1&pid=ImgDetMain&o=7&rm=3">
+      <h3>Comfort Walking Shoes</h3>
+      <p>$64.99</p>
+      <div class="rating-small">⭐⭐⭐⭐ <span>(98 Reviews)</span></div>
+      <button onclick="event.stopPropagation(); buyProductNow('Comfort Walking Shoes',64.99,'Men Shoes')">Add to Cart</button>
+    </div>
+
+    <div class="related-card" onclick="viewProduct('Luxury Fashion Sneakers', 129.99, 'Men Shoes', 'https://tse2.mm.bing.net/th/id/OIP.kd0awCaMZkzAX0C0pX18dAHaHa?r=0&cb=thfc1falcon2&rs=1&pid=ImgDetMain&o=7&rm=3')">
+      <img src="https://tse2.mm.bing.net/th/id/OIP.kd0awCaMZkzAX0C0pX18dAHaHa?r=0&cb=thfc1falcon2&rs=1&pid=ImgDetMain&o=7&rm=3">
+      <h3>Luxury Fashion Sneakers</h3>
+      <p>$129.99</p>
+      <div class="rating-small">⭐⭐⭐⭐⭐ <span>(150 Reviews)</span></div>
+      <button onclick="event.stopPropagation(); buyProductNow('Luxury Fashion Sneakers',129.99,'Men Shoes')">Add to Cart</button>
+    </div>
+
+    <div class="related-card" onclick="viewProduct('Everyday Casual Shoes', 54.99, 'Men Shoes', 'https://tse1.mm.bing.net/th/id/OIP.qbUNdTbQtMtW5IiSAuVOAgHaHa?r=0&cb=thfc1falcon2&rs=1&pid=ImgDetMain&o=7&rm=3')">
+      <img src="https://tse1.mm.bing.net/th/id/OIP.qbUNdTbQtMtW5IiSAuVOAgHaHa?r=0&cb=thfc1falcon2&rs=1&pid=ImgDetMain&o=7&rm=3">
+      <h3>Everyday Casual Shoes</h3>
+      <p>$54.99</p>
+      <div class="rating-small">⭐⭐⭐⭐ <span>(87 Reviews)</span></div>
+      <button onclick="event.stopPropagation(); buyProductNow('Everyday Casual Shoes',54.99,'Men Shoes')">Add to Cart</button>
+    </div>
+
+  </div>
+</section>
+
+<section class="related" id="women">
+  <h2>Women Sneakers & Sports Shoes</h2>
+  <div class="related-grid">
+
+    <div class="related-card" onclick="viewProduct('Women Running Shoes', 88.99, 'Women Shoes', 'https://image.goat.com/transform/v1/attachments/product_template_pictures/images/080/786/203/original/1012B271_500.png.png?width=750')">
+      <img src="https://image.goat.com/transform/v1/attachments/product_template_pictures/images/080/786/203/original/1012B271_500.png.png?width=750">
+      <h3>Women Running Shoes</h3>
+      <p>$88.99</p>
+      <div class="rating-small">⭐⭐⭐⭐⭐ <span>(135 Reviews)</span></div>
+      <button onclick="event.stopPropagation(); buyProductNow('Women Running Shoes',88.99,'Women Shoes')">Add to Cart</button>
+    </div>
+
+    <div class="related-card" onclick="viewProduct('Pink Fashion Sneakers', 72.99, 'Women Shoes', 'https://tse2.mm.bing.net/th/id/OIP.01oQCY6eHALHddIdiOsxRgHaFj?r=0&cb=thfc1falcon2&rs=1&pid=ImgDetMain&o=7&rm=3')">
+      <img src="https://tse2.mm.bing.net/th/id/OIP.01oQCY6eHALHddIdiOsxRgHaFj?r=0&cb=thfc1falcon2&rs=1&pid=ImgDetMain&o=7&rm=3">
+      <h3>Pink Fashion Sneakers</h3>
+      <p>$72.99</p>
+      <div class="rating-small">⭐⭐⭐⭐ <span>(102 Reviews)</span></div>
+      <button onclick="event.stopPropagation(); buyProductNow('Pink Fashion Sneakers',72.99,'Women Shoes')">Add to Cart</button>
+    </div>
+
+    <div class="related-card" onclick="viewProduct('White Sports Shoes', 69.99, 'Women Shoes', 'https://tse3.mm.bing.net/th/id/OIP.heuNsH-Q_So7VekWKlBFrgHaEJ?r=0&cb=thfc1falcon2&rs=1&pid=ImgDetMain&o=7&rm=3')">
+      <img src="https://tse3.mm.bing.net/th/id/OIP.heuNsH-Q_So7VekWKlBFrgHaEJ?r=0&cb=thfc1falcon2&rs=1&pid=ImgDetMain&o=7&rm=3">
+      <h3>White Sports Shoes</h3>
+      <p>$69.99</p>
+      <div class="rating-small">⭐⭐⭐⭐⭐ <span>(168 Reviews)</span></div>
+      <button onclick="event.stopPropagation(); buyProductNow('White Sports Shoes',69.99,'Women Shoes')">Add to Cart</button>
+    </div>
+
+    <div class="related-card" onclick="viewProduct('Ladies Casual Shoes', 59.99, 'Women Shoes', 'https://tse3.mm.bing.net/th/id/OIP.QCcTsQhAI6UG-7DqPn16PQHaHa?r=0&cb=thfc1falcon2&rs=1&pid=ImgDetMain&o=7&rm=3')">
+      <img src="https://tse3.mm.bing.net/th/id/OIP.QCcTsQhAI6UG-7DqPn16PQHaHa?r=0&cb=thfc1falcon2&rs=1&pid=ImgDetMain&o=7&rm=3">
+      <h3>Ladies Casual Shoes</h3>
+      <p>$59.99</p>
+      <div class="rating-small">⭐⭐⭐⭐ <span>(91 Reviews)</span></div>
+      <button onclick="event.stopPropagation(); buyProductNow('Ladies Casual Shoes',59.99,'Women Shoes')">Add to Cart</button>
+    </div>
+
+  </div>
+</section>
+
+<section class="related" id="heels">
+  <h2>Women Heels Collection</h2>
+  <div class="related-grid">
+
+    <div class="related-card" onclick="viewProduct('Elegant Black Heels', 99.99, 'Women Heels', 'https://tse3.mm.bing.net/th/id/OIP.LjuZ28ScP2nhr2_grR9p5gHaHa?r=0&cb=thfc1falcon2&rs=1&pid=ImgDetMain&o=7&rm=3')">
+      <img src="https://tse3.mm.bing.net/th/id/OIP.LjuZ28ScP2nhr2_grR9p5gHaHa?r=0&cb=thfc1falcon2&rs=1&pid=ImgDetMain&o=7&rm=3">
+      <h3>Elegant Black Heels</h3>
+      <p>$99.99</p>
+      <div class="rating-small">⭐⭐⭐⭐⭐ <span>(112 Reviews)</span></div>
+      <button onclick="event.stopPropagation(); buyProductNow('Elegant Black Heels',99.99,'Women Heels')">Add to Cart</button>
+    </div>
+
+    <div class="related-card" onclick="viewProduct('Party High Heels', 119.99, 'Women Heels', 'https://i.pinimg.com/736x/22/3d/12/223d121856de863398604b3eae9c25f5.jpg')">
+      <img src="https://i.pinimg.com/736x/22/3d/12/223d121856de863398604b3eae9c25f5.jpg">
+      <h3>Party High Heels</h3>
+      <p>$119.99</p>
+      <div class="rating-small">⭐⭐⭐⭐⭐ <span>(140 Reviews)</span></div>
+      <button onclick="event.stopPropagation(); buyProductNow('Party High Heels',119.99,'Women Heels')">Add to Cart</button>
+    </div>
+
+    <div class="related-card" onclick="viewProduct('Office Block Heels', 84.99, 'Women Heels', 'https://tse4.mm.bing.net/th/id/OIP.rSpasn1lYEfWDWlz3TCtpAHaHa?r=0&cb=thfc1falcon2&rs=1&pid=ImgDetMain&o=7&rm=3')">
+      <img src="https://tse4.mm.bing.net/th/id/OIP.rSpasn1lYEfWDWlz3TCtpAHaHa?r=0&cb=thfc1falcon2&rs=1&pid=ImgDetMain&o=7&rm=3">
+      <h3>Office Block Heels</h3>
+      <p>$84.99</p>
+      <div class="rating-small">⭐⭐⭐⭐ <span>(99 Reviews)</span></div>
+      <button onclick="event.stopPropagation(); buyProductNow('Office Block Heels',84.99,'Women Heels')">Add to Cart</button>
+    </div>
+
+    <div class="related-card" onclick="viewProduct('Classic Beige Heels', 79.99, 'Women Heels', 'https://tse2.mm.bing.net/th/id/OIP.NJM9BSOghKj2ge5QMsEQdAHaHa?r=0&cb=thfc1falcon2&rs=1&pid=ImgDetMain&o=7&rm=3')">
+      <img src="https://tse2.mm.bing.net/th/id/OIP.NJM9BSOghKj2ge5QMsEQdAHaHa?r=0&cb=thfc1falcon2&rs=1&pid=ImgDetMain&o=7&rm=3">
+      <h3>Classic Beige Heels</h3>
+      <p>$79.99</p>
+      <div class="rating-small">⭐⭐⭐⭐ <span>(76 Reviews)</span></div>
+      <button onclick="event.stopPropagation(); buyProductNow('Classic Beige Heels',79.99,'Women Heels')">Add to Cart</button>
+    </div>
+
+  </div>
+</section>
+
+<section class="about">
+  <h2>About NovaStep</h2>
+  <div class="about-box">
+    <p>
+      NovaStep is a modern online shoes store offering men shoes, women sneakers and heels.
+      Our goal is to provide stylish, comfortable and affordable footwear with easy shopping,
+      secure checkout and fast delivery.
+    </p>
+  </div>
+</section>
+
+<section class="reviews">
+  <h2>Customer Reviews</h2>
+  <div class="review-grid">
+    <div class="review-card">
+      <h3>⭐⭐⭐⭐⭐</h3>
+      <p>"Very comfortable shoes and fast delivery."</p>
+      <h4>- Nethmi</h4>
+    </div>
+
+    <div class="review-card">
+      <h3>⭐⭐⭐⭐⭐</h3>
+      <p>"Good quality products. I really like the design."</p>
+      <h4>- Kavindu</h4>
+    </div>
+
+    <div class="review-card">
+      <h3>⭐⭐⭐⭐</h3>
+      <p>"Easy to order and the checkout process is simple."</p>
+      <h4>- Amaya</h4>
+    </div>
+  </div>
+</section>
+
+<section class="policy">
+  <h2>Delivery & Return Policy</h2>
+  <div class="policy-grid">
+    <div class="policy-card">
+      <h3>🚚 Fast Delivery</h3>
+      <p>Delivery available within 2-5 business days.</p>
+    </div>
+
+    <div class="policy-card">
+      <h3>🔄 Easy Returns</h3>
+      <p>Products can be returned within 7 days.</p>
+    </div>
+
+    <div class="policy-card">
+      <h3>🔒 Secure Payment</h3>
+      <p>Cash on delivery and card payment options available.</p>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <h2>Frequently Asked Questions</h2>
+
+  <div class="faq-item">
+    <h3 onclick="toggleFAQ(this)">Do you provide delivery?</h3>
+    <p>Yes, we provide free delivery for selected areas.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3 onclick="toggleFAQ(this)">Can I return the product?</h3>
+    <p>Yes, you can return the product within 7 days.</p>
+  </div>
+
+  <div class="faq-item">
+    <h3 onclick="toggleFAQ(this)">Is online payment secure?</h3>
+    <p>Yes, all payments are processed securely.</p>
+  </div>
+</section>
+
+<div class="cart-drawer" id="cartDrawer">
+  <h2>Your Cart</h2>
+  <p id="cartMessage">No items added yet.</p>
+  <div id="cartItems"></div>
+  <button onclick="openCheckout()">Checkout</button>
+  <button onclick="toggleCart()" class="close-cart">Close</button>
+</div>
+
+<div class="checkout-popup" id="checkoutPopup">
+  <div class="checkout-box">
+    <button onclick="closeCheckout()" class="close-popup">×</button>
+    <h2>Secure Checkout</h2>
+
+    <input type="text" id="customerName" placeholder="Full Name">
+    <input type="email" id="customerEmail" placeholder="Email Address">
+    <input type="text" id="deliveryAddress" placeholder="Delivery Address">
+
+    <h3>Select Size</h3>
+    <select id="checkoutSize">
+      <option value="">Select Size</option>
+      <option>36</option>
+      <option>37</option>
+      <option>38</option>
+      <option>39</option>
+      <option>40</option>
+      <option>41</option>
+      <option>42</option>
+    </select>
+
+    <h3>Select Color</h3>
+    <select id="checkoutColor">
+      <option value="">Select Color</option>
+      <option>Black</option>
+      <option>White</option>
+      <option>Red</option>
+      <option>Pink</option>
+      <option>Brown</option>
+      <option>Beige</option>
+    </select>
+
+    <h3>Quantity</h3>
+    <input type="number" id="checkoutQty" min="1" value="1">
+
+    <select id="paymentMethod" onchange="showPaymentForm()">
+      <option value="">Select Payment Method</option>
+      <option value="cod">Cash on Delivery</option>
+      <option value="card">Card Payment</option>
+      <option value="bank">Bank Transfer</option>
+    </select>
+
+    <div class="card-payment" id="cardPayment">
+      <h3>Card Payment Details</h3>
+      <input type="text" id="cardName" placeholder="Card Holder Name">
+      <input type="text" id="cardNumber" maxlength="19" placeholder="Card Number 0000 0000 0000 0000">
+
+      <div class="card-row">
+        <input type="text" id="expiryDate" maxlength="5" placeholder="MM/YY">
+        <input type="password" id="cvv" maxlength="3" placeholder="CVV">
+      </div>
+
+      <input type="text" id="otpCode" maxlength="6" placeholder="Enter OTP Code">
+      <p class="secure-text">🔒 Your card details are securely protected.</p>
+    </div>
+
+    <button onclick="placeOrder()">Place Order</button>
+  </div>
+</div>
+
+<footer id="contact">
+  <div>
+    <h2>NovaStep</h2>
+    <p>Men shoes, women shoes and heels online store.</p>
+    <p>© 2026 NovaStep. All Rights Reserved.</p>
+  </div>
+
+  <div class="footer-links">
+    <h3>Quick Links</h3>
+    <a href="#home">Home</a>
+    <a href="#men">Men Shoes</a>
+    <a href="#women">Women Shoes</a>
+    <a href="#heels">Heels</a>
+  </div>
+
+  <div class="social-links">
+    <h3>Follow Us</h3>
+    <a href="#">Facebook</a>
+    <a href="#">Instagram</a>
+    <a href="#">TikTok</a>
+  </div>
+
+  <div>
+    <h3>Contact</h3>
+    <p>Email: support@novastep.com</p>
+    <p>Phone: +94 77 123 4567</p>
+    <p>Address: Colombo, Sri Lanka</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
